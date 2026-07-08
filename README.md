@@ -41,27 +41,60 @@ The goal is not only to train a model, but to show how a notebook can be convert
 | Testing | Pytest |
 | DevOps | Docker, Docker Compose, GitHub Actions |
 
+## System Architecture
+
+```mermaid
+flowchart LR
+    A["Raw Clinical Data<br/>heart.csv"] --> B["Data Layer<br/>DataLoader + Validator"]
+    B --> C["Processing Layer<br/>Imputation, Encoding, Scaling"]
+    C --> D["Feature Engineering<br/>Clinical Risk Features"]
+    D --> E["Training Layer<br/>ML, DL, CV, Tuning"]
+    E --> F["Model Registry<br/>Joblib Bundle"]
+    F --> G["Prediction API<br/>CADPredictor"]
+    F --> H["Explainability Layer<br/>SHAP + Feature Importance"]
+    G --> I["Streamlit Dashboard"]
+    H --> I
+    I --> J["Single Prediction<br/>Batch Scoring<br/>PDF Reports"]
+```
+
+## End-to-End Product Workflow
+
+```mermaid
+flowchart TD
+    A["Research Notebook"] --> B["Production Refactor"]
+    B --> C["Reusable Python Modules"]
+    C --> D["Training Pipeline"]
+    C --> E["Inference Pipeline"]
+    C --> F["Explainability Pipeline"]
+    D --> G["Model Comparison"]
+    G --> H["Best Model Selection"]
+    H --> I["Saved Artifact"]
+    I --> J["Streamlit Product Dashboard"]
+    J --> K["Recruiter-Ready AI Healthcare Demo"]
+```
+
 ## Machine Learning Workflow
 
 The implementation preserves the uploaded notebook workflow and converts it into reusable production modules.
 
-```text
-Raw Dataset
-   -> Data Loading
-   -> Data Validation
-   -> Missing Value Handling
-   -> Duplicate Removal
-   -> Outlier Analysis
-   -> Feature Engineering
-   -> Encoding and Scaling
-   -> Train / Validation / Test Split
-   -> Model Training
-   -> Cross Validation
-   -> Hyperparameter Tuning
-   -> Model Comparison
-   -> Ensemble Learning
-   -> Explainability
-   -> Prediction Dashboard
+```mermaid
+flowchart TD
+    A["Raw Dataset"] --> B["Data Loading"]
+    B --> C["Data Validation"]
+    C --> D["Missing Value Handling"]
+    D --> E["Duplicate Removal"]
+    E --> F["Outlier Analysis"]
+    F --> G["Feature Engineering"]
+    G --> H["Encoding and Scaling"]
+    H --> I["Train / Validation / Test Split"]
+    I --> J["Model Training"]
+    J --> K["Cross Validation"]
+    J --> L["Hyperparameter Tuning"]
+    K --> M["Model Comparison"]
+    L --> M
+    M --> N["Voting and Stacking Ensembles"]
+    N --> O["Explainability"]
+    O --> P["Prediction Dashboard"]
 ```
 
 ## Models Implemented
@@ -120,48 +153,81 @@ The project includes a professional multi-page Streamlit application.
 - **Documentation**: project documentation links
 - **About**: project purpose and clinical disclaimer
 
+## Prediction Lifecycle
+
+```mermaid
+sequenceDiagram
+    participant User
+    participant UI as Streamlit Dashboard
+    participant API as CADPredictor
+    participant Prep as Preprocessor
+    participant Model as Trained Model
+    participant Report as PDF Report Builder
+
+    User->>UI: Enter patient data or upload CSV
+    UI->>API: Send structured feature payload
+    API->>Prep: Apply feature engineering and scaling
+    Prep->>Model: Send transformed features
+    Model-->>API: Return CAD risk probability
+    API-->>UI: Return risk label and probability
+    UI->>Report: Generate downloadable report
+    Report-->>User: PDF or scored CSV
+```
+
+## Deployment Architecture
+
+```mermaid
+flowchart LR
+    A["Developer"] --> B["GitHub Repository"]
+    B --> C["GitHub Actions<br/>Lint + Tests"]
+    B --> D["Docker Build"]
+    D --> E["Docker Container"]
+    E --> F["Streamlit App<br/>Port 8501"]
+    B --> G["Streamlit Cloud<br/>Optional Deployment"]
+```
+
 ## Repository Structure
 
 ```text
 CardioInsight-AI/
-├── app/
-│   └── streamlit_app.py
-├── config/
-│   └── model_config.yml
-├── data/
-│   └── raw/
-│       ├── heart.csv
-│       ├── Heart_disease_cleveland_new.csv
-│       └── framingham.csv
-├── deployment/
-├── docs/
-├── models/
-├── notebooks/
-│   └── CAD_Error_Free_Research_Notebook.ipynb
-├── reports/
-├── scripts/
-├── src/
-│   ├── config.py
-│   ├── constants.py
-│   ├── data_loader.py
-│   ├── preprocessing.py
-│   ├── validation.py
-│   ├── feature_engineering.py
-│   ├── model_factory.py
-│   ├── train.py
-│   ├── evaluate.py
-│   ├── predict.py
-│   ├── ensemble.py
-│   ├── neural_network.py
-│   ├── explain.py
-│   └── model_registry.py
-├── tests/
-├── Dockerfile
-├── docker-compose.yml
-├── Makefile
-├── pyproject.toml
-├── requirements.txt
-└── README.md
+|-- app/
+|   `-- streamlit_app.py
+|-- config/
+|   `-- model_config.yml
+|-- data/
+|   `-- raw/
+|       |-- heart.csv
+|       |-- Heart_disease_cleveland_new.csv
+|       `-- framingham.csv
+|-- deployment/
+|-- docs/
+|-- models/
+|-- notebooks/
+|   `-- CAD_Error_Free_Research_Notebook.ipynb
+|-- reports/
+|-- scripts/
+|-- src/
+|   |-- config.py
+|   |-- constants.py
+|   |-- data_loader.py
+|   |-- preprocessing.py
+|   |-- validation.py
+|   |-- feature_engineering.py
+|   |-- model_factory.py
+|   |-- train.py
+|   |-- evaluate.py
+|   |-- predict.py
+|   |-- ensemble.py
+|   |-- neural_network.py
+|   |-- explain.py
+|   `-- model_registry.py
+|-- tests/
+|-- Dockerfile
+|-- docker-compose.yml
+|-- Makefile
+|-- pyproject.toml
+|-- requirements.txt
+`-- README.md
 ```
 
 ## Dataset
@@ -299,4 +365,3 @@ This project is for research, education and portfolio demonstration only. It is 
 
 **Suvam Priyaranjan Sahoo**  
 GitHub: [suvampriyaranjansahoo](https://github.com/suvampriyaranjansahoo)
-
