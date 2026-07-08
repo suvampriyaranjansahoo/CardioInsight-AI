@@ -33,7 +33,7 @@ The goal is not only to train a model, but to show how a notebook can be convert
 | Language | Python |
 | Data Processing | Pandas, NumPy |
 | Machine Learning | Scikit-learn, XGBoost |
-| Deep Learning | TensorFlow, Keras |
+| Deep Learning | TensorFlow, Keras through `requirements-full.txt` |
 | Explainability | SHAP, feature importance |
 | Visualization | Matplotlib, Seaborn, Streamlit |
 | Model Persistence | Joblib |
@@ -282,6 +282,12 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
+For the complete local research environment with TensorFlow/Keras deep learning support:
+
+```bash
+pip install -r requirements-full.txt
+```
+
 ### 4. Train the Models
 
 ```bash
@@ -331,6 +337,24 @@ Or use Docker Compose:
 
 ```bash
 docker compose up --build
+```
+
+## Streamlit Cloud Deployment
+
+The repository is configured for Streamlit Community Cloud with:
+
+```text
+runtime.txt -> python-3.11
+requirements.txt -> lightweight app deployment dependencies
+requirements-full.txt -> optional full local deep learning environment
+```
+
+Use these Streamlit settings:
+
+```text
+Repository: suvampriyaranjansahoo/CardioInsight-AI
+Branch: main
+Main file path: app/streamlit_app.py
 ```
 
 ## What This Demonstrates to Recruiters
