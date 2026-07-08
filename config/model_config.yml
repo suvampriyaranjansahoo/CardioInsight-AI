@@ -1,0 +1,28 @@
+random_state: 42
+target_candidates:
+  - target
+  - output
+  - TenYearCHD
+  - HeartDisease
+  - cardio
+splits:
+  train: 0.70
+  validation: 0.15
+  test: 0.15
+models:
+  classical:
+    - logistic_regression
+    - random_forest
+    - decision_tree
+    - knn
+    - svm
+    - naive_bayes
+    - xgboost
+  ensemble:
+    - voting_ensemble
+    - stacking_ensemble
+deep_learning:
+  epochs: 20
+  batch_size: 32
+  dropout: 0.30
+

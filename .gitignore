@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+models/*.joblib
+reports/predictions/
+reports/experiments/
+images/*.png
+data/processed/
+.env
+

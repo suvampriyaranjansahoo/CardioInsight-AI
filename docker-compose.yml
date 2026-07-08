@@ -1,0 +1,11 @@
+services:
+  cardioinsight-ai:
+    build: .
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./models:/app/models
+      - ./reports:/app/reports
+    environment:
+      PYTHONPATH: /app/src
+

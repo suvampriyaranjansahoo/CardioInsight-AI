@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cardioinsight-ai"
+version = "0.1.0"
+description = "Production-ready CAD prediction project generated from the uploaded research notebook."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "CardioInsight-AI"}]
+license = {text = "MIT"}
+
+[tool.setuptools]
+py-modules = [
+  "config", "constants", "logger", "utils", "data_loader", "preprocessing",
+  "validation", "feature_engineering", "eda", "visualization", "model_factory",
+  "train", "evaluate", "metrics", "hyperparameter", "cross_validation",
+  "experiment", "model_registry", "predict", "ensemble", "neural_network",
+  "explain", "feature_importance", "save_model"
+]
+package-dir = {"" = "src"}
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
